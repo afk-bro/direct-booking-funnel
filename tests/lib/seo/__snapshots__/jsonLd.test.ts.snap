@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildPropertyJsonLd > snapshot, en 1`] = `
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "Vietnam",
+    "addressLocality": "Hanoi",
+    "streetAddress": "1 Main St",
+  },
+  "description": "English description xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.0285,
+    "longitude": 105.8542,
+  },
+  "image": [
+    "https://tmhhouse.com/properties/tmh-house-1/hero.jpg",
+  ],
+  "name": "TMH House 1",
+  "sameAs": [
+    "https://maps.google.com/?cid=1",
+  ],
+  "telephone": "+84912345678",
+  "url": "https://tmhhouse.com/en/tmh-house-1",
+}
+`;
+
+exports[`buildPropertyJsonLd > snapshot, ru 1`] = `
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "Вьетнам",
+    "addressLocality": "Ханой",
+    "streetAddress": "1 Главная",
+  },
+  "description": "Русское описание xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 21.0285,
+    "longitude": 105.8542,
+  },
+  "image": [
+    "https://tmhhouse.com/properties/tmh-house-1/hero.jpg",
+  ],
+  "name": "ТМХ Дом 1",
+  "sameAs": [
+    "https://maps.google.com/?cid=1",
+  ],
+  "telephone": "+84912345678",
+  "url": "https://tmhhouse.com/ru/tmh-house-1",
+}
+`;
