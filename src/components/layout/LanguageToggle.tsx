@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { locales, type AppLocale } from '@/i18n/config';
 
+const localePrefix = new RegExp(`^/(?:${locales.join('|')})(?=/|$)`);
+
 export function LanguageToggle({ current }: { current: AppLocale }) {
   const pathname = usePathname() ?? '/';
   const other = locales.find((l) => l !== current) ?? current;
-  // Replace the first /<locale> segment with the other locale.
-  const nextPath = pathname.replace(/^\/(en|ru)(?=\/|$)/, `/${other}`);
+  const nextPath = pathname.replace(localePrefix, `/${other}`);
   return (
     <Link
       href={nextPath}

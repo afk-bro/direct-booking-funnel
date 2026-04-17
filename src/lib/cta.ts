@@ -14,9 +14,6 @@ export function normalizeWhatsappNumber(number: E164Number): string {
   if (digits.length < 8) {
     throw new Error(`WhatsApp number has too few digits: ${number}`);
   }
-  if (digits.length === 0) {
-    throw new Error(`WhatsApp number has no digits: ${number}`);
-  }
   return digits;
 }
 

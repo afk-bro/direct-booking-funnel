@@ -8,8 +8,9 @@ describe('formatMoney', () => {
     ).toBe('1,200,000 VND');
   });
 
-  it('formats VND in Russian with narrow-no-break-space grouping and no decimals', () => {
-    // U+202F NARROW NO-BREAK SPACE is what Intl emits for ru-RU currency grouping
+  it('formats VND in Russian with no-break-space grouping and no decimals', () => {
+    // Modern Node's Intl emits U+202F (NARROW NO-BREAK SPACE) for ru-RU grouping;
+    // formatMoney normalizes that to U+00A0 (NO-BREAK SPACE) for stable markup.
     expect(
       formatMoney({ amount: 1200000, currency: 'VND', per: 'night' }, 'ru')
     ).toBe('1\u00A0200\u00A0000 VND');
