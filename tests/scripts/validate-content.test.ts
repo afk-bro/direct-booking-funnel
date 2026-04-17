@@ -72,4 +72,39 @@ describe('validateProperties', () => {
     const errors = validateProperties([a, b]);
     expect(errors.some((e) => /duplicate slug.*dup/.test(e))).toBe(true);
   });
+
+  it('flags empty amenities per locale', () => {
+    const p = valid({ amenities: { en: ['Wifi'], ru: [] } });
+    const errors = validateProperties([p]);
+    expect(errors.some((e) => /amenities.*ru/.test(e))).toBe(true);
+  });
+
+  it('flags empty room features per locale', () => {
+    const p = valid({
+      rooms: [
+        {
+          id: 'r1',
+          name: { en: 'R', ru: 'К' },
+          price: { amount: 100, currency: 'VND', per: 'night' },
+          features: { en: ['King bed'], ru: [] },
+          images: [],
+        },
+      ],
+    });
+    const errors = validateProperties([p]);
+    expect(errors.some((e) => /rooms\[0\].features.*ru/.test(e))).toBe(true);
+  });
+
+  it('flags missing testimonial quote per locale', () => {
+    const p = valid({
+      trustSignals: {
+        testimonials: [
+          // @ts-expect-error — intentional: missing ru
+          { quote: { en: 'Loved it' }, author: 'Guest' },
+        ],
+      },
+    });
+    const errors = validateProperties([p]);
+    expect(errors.some((e) => /testimonials\[0\].quote.*ru/.test(e))).toBe(true);
+  });
 });

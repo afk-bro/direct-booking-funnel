@@ -24,6 +24,29 @@ function checkLocalizedString(
   }
 }
 
+function checkLocalizedStringArray(
+  path: string,
+  field: Localized<string[]> | undefined,
+  errors: string[]
+): void {
+  if (!field) {
+    errors.push(`${path}: missing entirely`);
+    return;
+  }
+  for (const locale of site.supportedLocales) {
+    const arr = field[locale as Locale];
+    if (!Array.isArray(arr) || arr.length === 0) {
+      errors.push(`${path}.${locale}: must be a non-empty array`);
+      continue;
+    }
+    arr.forEach((entry, i) => {
+      if (missing(entry)) {
+        errors.push(`${path}.${locale}[${i}]: missing or empty`);
+      }
+    });
+  }
+}
+
 export function validateProperties(properties: readonly Property[]): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
@@ -64,11 +87,22 @@ export function validateProperties(properties: readonly Property[]): string[] {
       });
     }
 
+    checkLocalizedStringArray(`${base}.amenities`, p.amenities, errors);
+
     for (const [ri, room] of (p.rooms ?? []).entries()) {
       checkLocalizedString(`${base}.rooms[${ri}].name`, room.name, errors);
+      checkLocalizedStringArray(`${base}.rooms[${ri}].features`, room.features, errors);
       if (typeof room.price?.amount !== 'number') {
         errors.push(`${base}.rooms[${ri}].price.amount: must be a number`);
       }
+    }
+
+    for (const [ti, testimonial] of (p.trustSignals?.testimonials ?? []).entries()) {
+      checkLocalizedString(
+        `${base}.trustSignals.testimonials[${ti}].quote`,
+        testimonial.quote,
+        errors
+      );
     }
   }
 
