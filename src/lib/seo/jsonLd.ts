@@ -1,5 +1,6 @@
 import { site } from '@/content/site';
 import type { Locale, Property } from '@/content/properties/types';
+import { resolveWhatsappNumber } from '@/lib/cta';
 
 export type PropertyJsonLd = {
   '@context': 'https://schema.org';
@@ -26,6 +27,13 @@ export type PropertyJsonLd = {
 export function buildPropertyJsonLd(property: Property, locale: Locale): PropertyJsonLd {
   const url = `${site.baseUrl}/${locale}/${property.slug}`;
   const sameAs = property.location.googleMapsUrl ? [property.location.googleMapsUrl] : undefined;
+  // Match CTA resolution so structured data reflects the same number users will message.
+  let telephone: string | undefined;
+  try {
+    telephone = resolveWhatsappNumber(property);
+  } catch {
+    telephone = undefined;
+  }
   return {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
@@ -44,7 +52,7 @@ export function buildPropertyJsonLd(property: Property, locale: Locale): Propert
       longitude: property.location.coords.lng,
     },
     url,
-    telephone: property.contact.whatsappNumber,
+    telephone,
     sameAs,
   };
 }
