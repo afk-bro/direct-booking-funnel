@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "menu": "Меню",
+    "switchLanguage": "English"
+  },
+  "brand": {
+    "tagline": "Бронируйте напрямую. Отдыхайте с комфортом.",
+    "listAllCta": "Смотреть все объекты"
+  },
+  "hero": {
+    "bookCta": "Написать в WhatsApp",
+    "scrollHint": "Подробнее"
+  },
+  "rooms": {
+    "sectionTitle": "Номера",
+    "perNight": "/ночь",
+    "perStay": "/заезд",
+    "fromLabel": "от"
+  },
+  "amenities": {
+    "sectionTitle": "Удобства"
+  },
+  "location": {
+    "sectionTitle": "Расположение",
+    "openInMaps": "Открыть в Google Картах",
+    "addressLabel": "Адрес"
+  },
+  "trust": {
+    "sectionTitle": "Почему нас выбирают",
+    "googleReviews": "Отзывы в Google",
+    "readMore": "Подробнее"
+  },
+  "gallery": {
+    "sectionTitle": "Фотографии"
+  },
+  "cta": {
+    "messageOnWhatsapp": "Написать в WhatsApp",
+    "messageOnMessenger": "Написать в Messenger"
+  },
+  "prefill": {
+    "brand": "Здравствуйте! Я хотел бы остановиться в {brand}. Какой объект вы порекомендуете?",
+    "property": "Здравствуйте! Я хотел бы забронировать {propertyName}.\nЗаезд: ___\nОтъезд: ___\nГостей: ___",
+    "room": "Здравствуйте! Я хотел бы забронировать {roomName} в {propertyName}.\nЗаезд: ___\nОтъезд: ___\nГостей: ___"
+  },
+  "footer": {
+    "contact": "Контакты",
+    "legal": "© {year} TMH House. Все права защищены."
+  },
+  "errors": {
+    "notFoundTitle": "Страница не найдена",
+    "notFoundBody": "Страница, которую вы искали, не существует."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "switchLanguage": "Русский"
+  },
+  "brand": {
+    "tagline": "Book direct. Stay comfortable.",
+    "listAllCta": "See all properties"
+  },
+  "hero": {
+    "bookCta": "Message us on WhatsApp",
+    "scrollHint": "See details"
+  },
+  "rooms": {
+    "sectionTitle": "Rooms",
+    "perNight": "/night",
+    "perStay": "/stay",
+    "fromLabel": "from"
+  },
+  "amenities": {
+    "sectionTitle": "Amenities"
+  },
+  "location": {
+    "sectionTitle": "Location",
+    "openInMaps": "Open in Google Maps",
+    "addressLabel": "Address"
+  },
+  "trust": {
+    "sectionTitle": "Why guests choose us",
+    "googleReviews": "Read reviews on Google",
+    "readMore": "Read more"
+  },
+  "gallery": {
+    "sectionTitle": "Photos"
+  },
+  "cta": {
+    "messageOnWhatsapp": "Message on WhatsApp",
+    "messageOnMessenger": "Message on Messenger"
+  },
+  "prefill": {
+    "brand": "Hi! I'm interested in staying at {brand}. Which property would you recommend?",
+    "property": "Hi! I'd like to book {propertyName}.\nCheck-in: ___\nCheck-out: ___\nGuests: ___",
+    "room": "Hi! I'd like to book the {roomName} at {propertyName}.\nCheck-in: ___\nCheck-out: ___\nGuests: ___"
+  },
+  "footer": {
+    "contact": "Contact",
+    "legal": "© {year} TMH House. All rights reserved."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you were looking for doesn't exist."
+  }
+}
