@@ -1,16 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { site } from '@/content/site';
-import { locales, isValidLocale } from '@/i18n/config';
+import { isValidLocale } from '@/i18n/config';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import Script from 'next/script';
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({
   params,
@@ -42,8 +38,6 @@ export default async function LocaleLayout({
   if (!isValidLocale(locale)) notFound();
   setRequestLocale(locale);
   const messages = (await import(`../../messages/${locale}.json`)).default;
-  const t = await getTranslations({ locale, namespace: 'footer' });
-  void t; // reserved for future layout translations
 
   return (
     <html lang={locale}>
