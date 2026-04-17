@@ -24,7 +24,7 @@ function checkLocalizedString(
   }
 }
 
-export function validateProperties(properties: Property[]): string[] {
+export function validateProperties(properties: readonly Property[]): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
 
