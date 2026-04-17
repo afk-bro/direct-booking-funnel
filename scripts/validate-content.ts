@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { site } from '@/content/site';
 import type { Locale, Property, Localized } from '@/content/properties/types';
 
@@ -84,6 +85,6 @@ async function run(): Promise<void> {
   console.log(`content-validation: ${mod.properties.length} property(ies) OK`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   run();
 }
